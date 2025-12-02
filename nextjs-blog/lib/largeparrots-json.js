@@ -2,19 +2,6 @@ import got from 'got';
 
     const dataURL = "https://dev-cs5513-fall2025-ashsouza.pantheonsite.io/wp-json/twentytwentyone-child/v1/largeparrots";
 
-function sanitizeImageUrl(url) {
-    if (!url || typeof url !== 'string') return '';
-    const trimmed = url.trim();
-    if (
-        trimmed.startsWith('http://') ||
-        trimmed.startsWith('https://') ||
-        trimmed.startsWith('/')
-    ) {
-        return trimmed;
-    }
-    return '';
-}
-
 export async function getSortedLargeParrotPostsData() {
     // Get file path of posts
     // const filePath = path.join(dataDirectory, 'posts.json');
@@ -49,7 +36,7 @@ export async function getSortedLargeParrotPostsData() {
             title: item.product_name, // Map product_name to title
             date: item.post_date,
             content: item.description, // Map description to content
-            featured_image: sanitizeImageUrl(item.product_image), // Map and sanitize product_image to featured_image
+            sku: item.sku, // Map and sanitize sku to sku
             price: item.price // Add price field
         }
     });
@@ -147,7 +134,7 @@ export async function getPostData(id) {
         contentHtml: post.description ?? post.contentHtml ?? '', // Use description
         category: post.post_category ?? post.category ?? '',
         username: post.user_login ?? '',
-        featured_image: sanitizeImageUrl(post.product_image ?? post.featured_image ?? ''), // Use and sanitize product_image
+        sku: post.sku ?? '', // Use sku
         price: post.price ?? '', // Add price
     };
 }

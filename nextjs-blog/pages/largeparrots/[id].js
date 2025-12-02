@@ -31,15 +31,6 @@ export async function getStaticPaths() {
   };
 }
  
-function isValidImageUrl(url) {
-  return (
-    typeof url === 'string' &&
-    (url.startsWith('http://') ||
-      url.startsWith('https://') ||
-      url.startsWith('/'))
-  );
-}
-
 export default function Post({ postData }) {
   return (
     <Layout>
@@ -48,20 +39,10 @@ export default function Post({ postData }) {
       </Head>
       <article>
         <h1 className={utilStyles.headingXl}>{postData.title}</h1><br />
-        {isValidImageUrl(postData.featured_image) && (
-                      <Image className={utilStyles.postImage}
-                        src={postData.featured_image}
-                        width={200}
-                        height={100}
-                        alt="Product Image"
-                        style={{
-                          width: '50%',
-                          height: 'auto',
-                        }}
-                      />
-                    )}
         <div className={utilStyles.lightText}>
           <Date dateString={postData.date} />
+          <br />
+          {postData.sku}
           {postData.price && <h2>Price: ${postData.price}</h2>}
           <h1>{postData.username}</h1>
         </div>

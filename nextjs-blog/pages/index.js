@@ -24,15 +24,6 @@ export async function getStaticProps() {
   };
 }
 
-function isValidImageUrl(url) {
-  return (
-    typeof url === 'string' &&
-    (url.startsWith('http://') ||
-      url.startsWith('https://') ||
-      url.startsWith('/'))
-  );
-}
-
 // Define a default export for the Home page component.
 export default function Home({ allPostsData, allLargeParrotPostsData }) {
   // The function returns the JSX structure for the home page.
@@ -70,18 +61,12 @@ export default function Home({ allPostsData, allLargeParrotPostsData }) {
       <section className={`${utilStyles.headingMd} ${utilStyles.padding1px}`}>
         <h2 className={utilStyles.headingLg}>Large Parrot Posts</h2>
         <ul className={utilStyles.list}>
-          {allLargeParrotPostsData.map(({ id, date, title, price, featured_image }) => (
+          {allLargeParrotPostsData.map(({ id, date, title, price, sku }) => (
           <li className={utilStyles.listItem} key={id}>
             <Link href={`/largeparrots/${id}`}>{title}</Link>
               <br />
-              {isValidImageUrl(featured_image) && (
-                <Image 
-                  src={featured_image}
-                  width={100}
-                  height={50}
-                  alt="Large Parrot Image"
-                />
-              )}
+              {sku}
+              <br />
               {price && <small className={utilStyles.lightText}>Price: ${price}</small>}
               <br />
               <small className={utilStyles.lightText}>

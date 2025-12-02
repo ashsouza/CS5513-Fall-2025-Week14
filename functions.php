@@ -143,7 +143,7 @@
         $query .= "MAX(CASE WHEN " . $pre . "postmeta.meta_key = 'product_name' THEN " . $pre . "postmeta.meta_value END) AS product_name, ";
         $query .= "MAX(CASE WHEN " . $pre . "postmeta.meta_key = 'price' THEN " . $pre . "postmeta.meta_value END) AS price, ";
         $query .= "MAX(CASE WHEN " . $pre . "postmeta.meta_key = 'description' THEN " . $pre . "postmeta.meta_value END) AS description, ";
-        $query .= "MAX(CASE WHEN " . $pre . "postmeta.meta_key = 'product_image' THEN " . $pre . "postmeta.meta_value END) AS product_image ";
+        $query .= "MAX(CASE WHEN " . $pre . "postmeta.meta_key = 'sku' THEN " . $pre . "postmeta.meta_value END) AS sku ";
         $query .= "FROM " . $pre . "posts ";
         $query .= "LEFT JOIN " . $pre . "postmeta ON " . $pre . "posts.ID = " . $pre . "postmeta.post_id ";
         $query .= "WHERE " . $pre . "posts.post_type = 'largeparrot' ";
