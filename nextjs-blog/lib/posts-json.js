@@ -27,13 +27,23 @@ export async function getSortedPostsData() {
         // return a.title.localeCompare(b.title);
         return a.post_title.localeCompare(b.post_title);
     });
+
+    // Filter posts to include only those with both opening and closing WordPress block comments
+    const filteredPosts = jsonObject.filter(item => {
+        const content = item.post_content || '';
+        const hasOpeningComment = content.includes('<!-- wp:paragraph -->');
+        const hasClosingComment = content.includes('<!-- /wp:paragraph -->');
+        return hasOpeningComment && hasClosingComment;
+    });
+
     // Return reconfigured array organized by id converted to a string
-    return jsonObject.map(item => {
+    return filteredPosts.map(item => {
         return {
             // id: item.id.toString(),
             id: item.ID.toString(),
             title: item.post_title,
             date: item.post_date,
+            content: item.post_content
             // featured_image: item.featured_image
         }
     });
