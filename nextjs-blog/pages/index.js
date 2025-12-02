@@ -9,19 +9,32 @@ import utilStyles from '../styles/utils.module.css';
 // Import a function to get sorted post data from the local data source.
 import { getSortedPostsData } from '../lib/posts-json';
 // Import a function to get sorted post data from the local data source.
+import { getSortedLargeParrotPostsData } from '../lib/largeparrots-json';
 import Image from 'next/image'
 
 export async function getStaticProps() {
   const allPostsData =  await getSortedPostsData();
+  const allLargeParrotPostsData = await getSortedLargeParrotPostsData();
   return {
     props: {
       allPostsData,
+      allLargeParrotPostsData
     },
+    revalidate: 60
   };
 }
 
+function isValidImageUrl(url) {
+  return (
+    typeof url === 'string' &&
+    (url.startsWith('http://') ||
+      url.startsWith('https://') ||
+      url.startsWith('/'))
+  );
+}
+
 // Define a default export for the Home page component.
-export default function Home({ allPostsData }) {
+export default function Home({ allPostsData, allLargeParrotPostsData }) {
   // The function returns the JSX structure for the home page.
   return (
     // Wrap the page content in the Layout component, passing `home` as a prop.
@@ -45,6 +58,31 @@ export default function Home({ allPostsData }) {
           {allPostsData.map(({ id, date, title }) => (
           <li className={utilStyles.listItem} key={id}>
             <Link href={`/posts/${id}`}>{title}</Link>
+              <br />
+              <small className={utilStyles.lightText}>
+            <Date dateString={date} />
+              </small>
+          </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={`${utilStyles.headingMd} ${utilStyles.padding1px}`}>
+        <h2 className={utilStyles.headingLg}>Large Parrot Posts</h2>
+        <ul className={utilStyles.list}>
+          {allLargeParrotPostsData.map(({ id, date, title, price, featured_image }) => (
+          <li className={utilStyles.listItem} key={id}>
+            <Link href={`/largeparrots/${id}`}>{title}</Link>
+              <br />
+              {isValidImageUrl(featured_image) && (
+                <Image 
+                  src={featured_image}
+                  width={100}
+                  height={50}
+                  alt="Large Parrot Image"
+                />
+              )}
+              {price && <small className={utilStyles.lightText}>Price: ${price}</small>}
               <br />
               <small className={utilStyles.lightText}>
             <Date dateString={date} />
