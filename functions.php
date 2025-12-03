@@ -209,6 +209,55 @@
     }
 
 
+// week 14
+
+    // tell wp api to register a new REST URL endpoint
+    add_action( 'rest_api_init', 'register_my_route5' );
+    // our custome function to register the new REST endpoint URL
+    function register_my_route5() {
+        register_rest_route(
+            'twentytwentyone-child/v1',
+            '/smallparrots',
+            array(
+                'methods' => 'GET',
+                'callback' => 'get_smallparrots_via_sql'
+            )
+        );
+    }
+    // custom callback function the WP will run when the REST API endpoint URL we defined is received
+    function get_smallparrots_via_sql() {
+        // 1) we need to get access to the $wpdb glboal variable
+        global $wpdb;
+
+        // 2) get wordpress sql table prefix string to use in query, type "wp_"
+        $pre = $wpdb -> prefix;
+
+        // 3) define a sql query string that uses inner join to merge results across two tables
+
+        $query = "SELECT " . $pre . "posts.ID, ";
+        $query .= $pre . "posts.post_date, ";
+        $query .= $pre . "posts.post_title, ";
+        $query .= "MAX(CASE WHEN " . $pre . "postmeta.meta_key = 'product_name' THEN " . $pre . "postmeta.meta_value END) AS product_name, ";
+        $query .= "MAX(CASE WHEN " . $pre . "postmeta.meta_key = 'price' THEN " . $pre . "postmeta.meta_value END) AS price, ";
+        $query .= "MAX(CASE WHEN " . $pre . "postmeta.meta_key = 'description' THEN " . $pre . "postmeta.meta_value END) AS description, ";
+        $query .= "MAX(CASE WHEN " . $pre . "postmeta.meta_key = 'sku' THEN " . $pre . "postmeta.meta_value END) AS sku ";
+        $query .= "FROM " . $pre . "posts ";
+        $query .= "LEFT JOIN " . $pre . "postmeta ON " . $pre . "posts.ID = " . $pre . "postmeta.post_id ";
+        $query .= "WHERE " . $pre . "posts.post_type = 'smallparrot' ";
+        $query .= "AND " . $pre . "posts.post_status = 'publish' ";
+        $query .= "GROUP BY " . $pre . "posts.ID, " . $pre . "posts.post_date, " . $pre . "posts.post_title";
+
+        // 4) send the sql query via built-in method get_results() in the $wpdb glbal object    
+        $results = $wpdb -> get_results( $query );
+
+        // 5) send back the data for the found post(s) using wp rest api
+        $response = new WP_REST_Response($results);
+        $response -> set_status(200);
+
+        return $response;
+    }
+
+
     // add two new custom post types via wp api
     function add_custom_post_types() {
         // post type names 'contact'
