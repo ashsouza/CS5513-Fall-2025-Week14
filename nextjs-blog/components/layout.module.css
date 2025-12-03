@@ -13,3 +13,13 @@
 .backToHome {
   margin: 3rem 0 0;
 }
+
+.backToHome a {
+  color: var(--tropical-blue-primary);
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.backToHome a:hover {
+  color: var(--tropical-blue-dark);
+}

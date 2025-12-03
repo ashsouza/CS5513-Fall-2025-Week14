@@ -4,13 +4,16 @@ import styles from './layout.module.css';
 import utilStyles from '../styles/utils.module.css';
 import Link from 'next/link';
  
-const name = 'Ashley';
+const name = 'Parrot Products';
 export const siteTitle = 'Next.js Sample Website';
  
 export default function Layout({ children, home }) {
   return (
     <div className={styles.container}>
       <Head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet" />
         <link rel="icon" href="/favicon.ico" />
         <meta
           name="description"
