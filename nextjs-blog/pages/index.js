@@ -9,23 +9,26 @@ import utilStyles from '../styles/utils.module.css';
 // Import a function to get sorted post data from the local data source.
 import { getSortedPostsData } from '../lib/posts-json';
 // Import a function to get sorted post data from the local data source.
-import { getSortedLargeParrotPostsData } from '../lib/largeparrots-json';
+  import { getSortedLargeParrotPostsData } from '../lib/largeparrots-json';
+  import { getSortedMediumParrotPostsData } from '../lib/mediumparrots-json';
 import Image from 'next/image'
 
 export async function getStaticProps() {
   const allPostsData =  await getSortedPostsData();
   const allLargeParrotPostsData = await getSortedLargeParrotPostsData();
+  const allMediumParrotPostsData = await getSortedMediumParrotPostsData();
   return {
     props: {
       allPostsData,
-      allLargeParrotPostsData
+      allLargeParrotPostsData,
+      allMediumParrotPostsData
     },
     revalidate: 60
   };
 }
 
 // Define a default export for the Home page component.
-export default function Home({ allPostsData, allLargeParrotPostsData }) {
+export default function Home({ allPostsData, allLargeParrotPostsData, allMediumParrotPostsData }) {
   // The function returns the JSX structure for the home page.
   return (
     // Wrap the page content in the Layout component, passing `home` as a prop.
@@ -59,7 +62,7 @@ export default function Home({ allPostsData, allLargeParrotPostsData }) {
       </section>
 
       <section className={`${utilStyles.headingMd} ${utilStyles.padding1px}`}>
-        <h2 className={utilStyles.headingLg}>Large Parrot Posts</h2>
+        <h2 className={utilStyles.headingLg}>Large Parrot Products</h2>
         <ul className={utilStyles.list}>
           {allLargeParrotPostsData.map(({ id, date, title, price, sku }) => (
           <li className={utilStyles.listItem} key={id}>
@@ -76,6 +79,27 @@ export default function Home({ allPostsData, allLargeParrotPostsData }) {
           ))}
         </ul>
       </section>
+
+      <section className={`${utilStyles.headingMd} ${utilStyles.padding1px}`}>
+        <h2 className={utilStyles.headingLg}>Medium Parrot Products</h2>
+        <ul className={utilStyles.list}>
+          {allMediumParrotPostsData.map(({ id, date, title, price, sku }) => (
+          <li className={utilStyles.listItem} key={id}>
+            <Link href={`/mediumparrots/${id}`}>{title}</Link>
+              <br />
+              {sku}
+              <br />
+              {price && <small className={utilStyles.lightText}>Price: ${price}</small>}
+              <br />
+              <small className={utilStyles.lightText}>
+            <Date dateString={date} />
+              </small>
+          </li>
+          ))}
+        </ul>
+      </section>
+
+
 
     </Layout>
   );
